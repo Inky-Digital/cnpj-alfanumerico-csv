@@ -1,0 +1,6 @@
+id;cnpj;scenario
+1;123456000149;The export removed the two zeros at the start
+2;12ABC34501DE36;One check digit was changed
+3;12ABC34501DEA5;A letter in the place of a check digit
+4;1.23456E+11;The value became scientific notation
+5;;No CNPJ

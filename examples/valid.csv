@@ -1,0 +1,4 @@
+id;cnpj;scenario
+1;00123456000149;Numeric CNPJ with zeros at the start
+2;12ABC34501DE35;Example from the official guide
+3;12.ABC.345/01DE-35;The same CNPJ with the mask

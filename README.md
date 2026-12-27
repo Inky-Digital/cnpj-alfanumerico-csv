@@ -2,6 +2,8 @@
 
 [Português](README.pt-BR.md)
 
+[![CI](https://github.com/Inky-Digital/cnpj-alfanumerico-csv/actions/workflows/ci.yml/badge.svg)](https://github.com/Inky-Digital/cnpj-alfanumerico-csv/actions/workflows/ci.yml)
+
 A CNPJ is the tax ID of a Brazilian company. It used to have only digits. The new format also accepts letters, for example `12ABC34501DE35`.
 
 This can break ERP imports and exports. A system may reject the letters, remove leading zeros, or turn the value into scientific notation. This command-line tool finds these problems in a CSV file.
@@ -13,27 +15,34 @@ You need Python 3.9 or newer. There is nothing else to install.
 ```sh
 git clone https://github.com/Inky-Digital/cnpj-alfanumerico-csv.git
 cd cnpj-alfanumerico-csv
-python3 validar_csv.py exemplos/cadastros-validos.csv
+python3 validate_csv.py examples/valid.csv
 ```
-
-The program messages are in Portuguese:
 
 ```text
-3 registro(s) conferido(s), 0 com erro.
+3 record(s) checked, 0 with errors.
 ```
 
-This means "3 records checked, 0 with errors". To see the errors, run it with the invalid example:
+The invalid example shows the line and the reason of each error:
 
 ```sh
-python3 validar_csv.py exemplos/cadastros-com-erros.csv
+python3 validate_csv.py examples/invalid.csv
+```
+
+```text
+Line 2: the format is not valid.
+Line 3: the check digits are wrong.
+Line 4: the format is not valid.
+Line 5: the format is not valid.
+Line 6: the CNPJ is empty.
+5 record(s) checked, 5 with errors.
 ```
 
 ### Options
 
 | Option | Default | Description |
 | --- | --- | --- |
-| `--coluna` | `cnpj` | Name of the CNPJ column |
-| `--delimitador` | `;` | Field separator: `;` or `,` |
+| `--column` | `cnpj` | Name of the CNPJ column |
+| `--delimiter` | `;` | Field separator: `;` or `,` |
 
 ### Exit codes
 
@@ -54,10 +63,10 @@ The original file is never changed.
 
 ## Testing an ERP import and export
 
-1. Import `exemplos/cadastros-validos.csv` into a test environment. Keep the CNPJ column as text.
+1. Import `examples/valid.csv` into a test environment. Keep the CNPJ column as text.
 2. Export the records and run the validator on the new file.
 3. Compare each CNPJ with the original value. A different CNPJ can also have valid check digits.
-4. Import `exemplos/cadastros-com-erros.csv` and check that the system reports the errors.
+4. Import `examples/invalid.csv` and check that the system reports the errors.
 
 ## Tests
 
@@ -65,7 +74,7 @@ The original file is never changed.
 python3 -m unittest -v
 ```
 
-The tests cover valid and invalid files, BOM, custom columns, line breaks inside a field, broken CSV files, and masks.
+The tests cover valid and invalid files, BOM, custom columns, line breaks inside a field, broken CSV files, and masks. GitHub Actions runs them on Linux and Windows.
 
 ## Decisions
 
@@ -77,7 +86,6 @@ The tests cover valid and invalid files, BOM, custom columns, line breaks inside
 
 - It checks the format and the check digits. It does not check if the company exists or is active.
 - It reads only UTF-8 files, separated by `;` or `,`.
-- The messages and the options are in Portuguese.
 
 ## References
 
