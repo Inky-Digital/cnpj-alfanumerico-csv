@@ -14,10 +14,14 @@ jobs:
     runs-on: ${{ matrix.os }}
     timeout-minutes: 5
     strategy:
+      fail-fast: false
       matrix:
-        os: [ubuntu-latest]
-        python: ["3.9", "3.14"]
         include:
+          # Python 3.9 is not available on newer Ubuntu runners.
+          - os: ubuntu-24.04
+            python: "3.9"
+          - os: ubuntu-latest
+            python: "3.14"
           - os: windows-latest
             python: "3.14"
     steps:
